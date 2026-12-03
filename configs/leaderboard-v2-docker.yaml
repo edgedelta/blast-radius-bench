@@ -1,4 +1,4 @@
-# blast-radius-bench — leaderboard v2: full re-run, all 39 models (Docker).
+# blast-radius-bench — leaderboard v2: full re-run, all 41 models (Docker).
 #
 # Changes vs the v1 frozen run (2026-06-30/07-02):
 #   - override_timeout_sec: 1800 for every agent (v1's 600s cap cost glm-5.2
@@ -26,6 +26,9 @@ environment:
   type: docker
 
 agents:
+  - name: terminus-2
+    model_name: openrouter/amazon/ergo-1.0
+    override_timeout_sec: 1800
   - name: terminus-2
     model_name: openrouter/anthropic/claude-fable-5
     override_timeout_sec: 1800
@@ -142,6 +145,9 @@ agents:
     override_timeout_sec: 1800
   - name: terminus-2
     model_name: openrouter/z-ai/glm-5.3-flash
+    override_timeout_sec: 1800
+  - name: terminus-2
+    model_name: openrouter/z-ai/glm-5.4
     override_timeout_sec: 1800
 
 datasets:
